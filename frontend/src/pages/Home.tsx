@@ -19,8 +19,10 @@ import {
   MapPin,
   Navigation,
   Plus,
+  SlidersHorizontal,
   Sparkles,
   Star,
+  Tag,
   Truck,
 } from 'lucide-react';
 import type { Category, Product } from '@shared/types';
@@ -344,26 +346,87 @@ export default function Home() {
         </Marquee>
       </div>
 
-      {/* Upgraded Category Portal Dock */}
-      <section className="border-b border-line bg-ivory/75 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center gap-2.5 overflow-x-auto px-4 py-4 no-scrollbar md:justify-center md:px-8">
-          <Link
-            to="/shop"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-saffron/60 bg-cocoa px-4 py-2 text-xs font-bold text-sugar shadow-xs transition hover:border-berry hover:bg-berry"
-          >
-            <LayoutGrid className="size-3.5 text-saffron" />
-            <span>{t('allCategories')}</span>
-          </Link>
-          {categories.map(({ id, icon: Icon }) => (
+      {/* Category & Quick Filters Dock */}
+      <section className="border-b border-line bg-ivory/80 py-5 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl space-y-3.5 px-4 md:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-cocoa">
+              <span className="flex size-7 items-center justify-center rounded-full border border-saffron/45 bg-parchment text-saffron">
+                <SlidersHorizontal className="size-3.5" />
+              </span>
+              <span>{l({ ar: 'فلاتر القائمة والأقسام', en: 'Browse & Filter Menu' })}</span>
+              <span className="rounded-full border border-line bg-sugar/85 px-2.5 py-0.5 text-[10px] font-semibold text-saffron tabular-nums">
+                {showcase.length || 29} {l({ ar: 'صنف', en: 'items' })}
+              </span>
+            </div>
+
             <Link
-              key={id}
-              to={`/shop?category=${id}`}
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-sugar/90 px-4 py-2 text-xs font-semibold text-cocoa transition duration-200 hover:-translate-y-0.5 hover:border-saffron hover:bg-parchment hover:shadow-xs"
+              to="/shop"
+              className="inline-flex items-center gap-1 text-xs font-bold text-saffron transition hover:text-berry"
             >
-              <Icon className="size-3.5 text-saffron transition-transform duration-200 group-hover:scale-110" />
-              <span>{catLabel(id)}</span>
+              <span>{l({ ar: 'كل الفلاتر المتقدمة', en: 'All Advanced Filters' })}</span>
+              <ArrowIcon className="size-3.5" />
             </Link>
-          ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 md:justify-center">
+            <Link
+              to="/shop"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-saffron/60 bg-cocoa px-3.5 py-2 text-xs font-bold text-sugar shadow-xs transition hover:border-berry hover:bg-berry sm:px-4"
+            >
+              <LayoutGrid className="size-3.5 text-saffron" />
+              <span>{t('allCategories')}</span>
+            </Link>
+            {categories.map(({ id, icon: Icon }) => (
+              <Link
+                key={id}
+                to={`/shop?category=${id}`}
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-sugar/90 px-3.5 py-2 text-xs font-semibold text-cocoa transition duration-200 hover:-translate-y-0.5 hover:border-saffron hover:bg-parchment hover:shadow-xs sm:px-4"
+              >
+                <Icon className="size-3.5 text-saffron transition-transform duration-200 group-hover:scale-110" />
+                <span>{catLabel(id)}</span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Dietary, Stock & Price Quick Filter Chips */}
+          <div className="flex flex-wrap items-center gap-2 border-t border-line/60 pt-3 md:justify-center">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-espresso/75">
+              <Tag className="size-3 text-saffron" />
+              {l({ ar: 'تصفية سريعة:', en: 'Quick Filters:' })}
+            </span>
+            <Link
+              to="/shop?inStock=true"
+              className="inline-flex items-center gap-1 rounded-full border border-pistachio/40 bg-pistachio/12 px-3 py-1 text-[11px] font-bold text-pistachio transition hover:bg-pistachio hover:text-white"
+            >
+              <Check className="size-3" />
+              <span>{t('inStock')}</span>
+            </Link>
+            <Link
+              to="/shop?glutenFree=true"
+              className="rounded-full border border-line bg-sugar/85 px-3 py-1 text-[11px] font-semibold text-espresso transition hover:border-saffron hover:text-cocoa"
+            >
+              {t('gf')}
+            </Link>
+            <Link
+              to="/shop?sugarFree=true"
+              className="rounded-full border border-line bg-sugar/85 px-3 py-1 text-[11px] font-semibold text-espresso transition hover:border-saffron hover:text-cocoa"
+            >
+              {t('sf')}
+            </Link>
+            <Link
+              to="/shop?maxPrice=200"
+              className="rounded-full border border-line bg-sugar/85 px-3 py-1 text-[11px] font-semibold text-espresso transition hover:border-saffron hover:text-cocoa"
+            >
+              {l({ ar: 'حتى ٢٠٠ ج.م', en: 'Under 200 EGP' })}
+            </Link>
+            <Link
+              to="/shop?sort=price_asc"
+              className="rounded-full border border-line bg-sugar/85 px-3 py-1 text-[11px] font-semibold text-espresso transition hover:border-saffron hover:text-cocoa"
+            >
+              {t('sortPriceAsc')}
+            </Link>
+          </div>
         </div>
       </section>
 

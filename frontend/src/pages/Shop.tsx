@@ -25,12 +25,12 @@ export default function Shop() {
     search: sp.get('search') ?? '',
     category: sp.get('category') ?? '',
     occasion: sp.get('occasion') ?? '',
-    maxPrice: '',
-    glutenFree: false,
-    sugarFree: false,
-    inStock: false,
+    maxPrice: sp.get('maxPrice') ?? '',
+    glutenFree: sp.get('glutenFree') === 'true',
+    sugarFree: sp.get('sugarFree') === 'true',
+    inStock: sp.get('inStock') === 'true',
     favorites: false,
-    sort: '',
+    sort: sp.get('sort') ?? '',
   });
 
   // Sync URL navigation params into filter state cleanly without clobbering typed search on category click
@@ -38,6 +38,11 @@ export default function Shop() {
     const s = sp.get('search') ?? '';
     const c = sp.get('category') ?? '';
     const o = sp.get('occasion') ?? '';
+    const mp = sp.get('maxPrice') ?? '';
+    const gf = sp.get('glutenFree') === 'true';
+    const sf = sp.get('sugarFree') === 'true';
+    const st = sp.get('inStock') === 'true';
+    const so = sp.get('sort') ?? '';
     const searchParamChanged = s !== prevSpSearch.current;
     prevSpSearch.current = s;
     setF(prev => ({
@@ -45,6 +50,11 @@ export default function Shop() {
       ...(searchParamChanged ? { search: s } : sp.toString() === '' && !prevSpSearch.current ? { search: '' } : {}),
       category: c,
       occasion: o,
+      maxPrice: mp,
+      glutenFree: gf,
+      sugarFree: sf,
+      inStock: st,
+      sort: so,
     }));
   }, [sp]);
 
@@ -74,20 +84,31 @@ export default function Shop() {
     return () => clearTimeout(id);
   }, [f.search, f.category, f.occasion, f.maxPrice, f.glutenFree, f.sugarFree, f.inStock, f.sort]);
 
-  const setCategoryFilter = (category: string) => {
-    setF(prev => ({ ...prev, category }));
+  const syncQuery = (patch: Partial<typeof f>) => {
+    setF(prev => ({ ...prev, ...patch }));
     const next = new URLSearchParams(sp);
-    if (category) next.set('category', category);
-    else next.delete('category');
+    const applyStr = (key: string, val?: string) => {
+      if (val === undefined) return;
+      if (val) next.set(key, val);
+      else next.delete(key);
+    };
+    const applyBool = (key: string, val?: boolean) => {
+      if (val === undefined) return;
+      if (val) next.set(key, 'true');
+      else next.delete(key);
+    };
+    applyStr('category', patch.category);
+    applyStr('occasion', patch.occasion);
+    applyStr('maxPrice', patch.maxPrice);
+    applyStr('sort', patch.sort);
+    applyBool('glutenFree', patch.glutenFree);
+    applyBool('sugarFree', patch.sugarFree);
+    applyBool('inStock', patch.inStock);
     setSp(next, { replace: true });
   };
 
-  const clearOccasionFilter = () => {
-    setF(prev => ({ ...prev, occasion: '' }));
-    const next = new URLSearchParams(sp);
-    next.delete('occasion');
-    setSp(next, { replace: true });
-  };
+  const setCategoryFilter = (category: string) => syncQuery({ category });
+  const clearOccasionFilter = () => syncQuery({ occasion: '' });
 
   const resetFilters = () => {
     setF({
@@ -112,7 +133,7 @@ export default function Shop() {
   const toggleChip = (k: 'glutenFree' | 'sugarFree' | 'inStock', label: string) => (
     <button
       type="button"
-      onClick={() => setF(prev => ({ ...prev, [k]: !prev[k] }))}
+      onClick={() => syncQuery({ [k]: !f[k] })}
       aria-pressed={f[k]}
       className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
         f[k]
@@ -143,8 +164,8 @@ export default function Shop() {
         </div>
       </div>
 
-      {/* Category Pills */}
-      <div className="mb-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+      {/* Category Pills (Wrap cleanly on mobile so all filters remain visible) */}
+      <div className="mb-5 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setCategoryFilter('')}
@@ -220,7 +241,7 @@ export default function Shop() {
 
           <select
             value={f.maxPrice}
-            onChange={e => setF(prev => ({ ...prev, maxPrice: e.target.value }))}
+            onChange={e => syncQuery({ maxPrice: e.target.value })}
             aria-label="Maximum price"
             className="max-w-full rounded-full border border-line bg-sugar px-3.5 py-2 text-xs font-semibold text-cocoa focus:border-saffron focus:outline-none"
           >
@@ -234,7 +255,7 @@ export default function Shop() {
             <SlidersHorizontal className="pointer-events-none absolute start-3 size-3.5 text-espresso/60" />
             <select
               value={f.sort}
-              onChange={e => setF(prev => ({ ...prev, sort: e.target.value }))}
+              onChange={e => syncQuery({ sort: e.target.value })}
               aria-label="Sort products"
               className="rounded-full border border-line bg-sugar py-2 ps-8 pe-4 text-xs font-semibold text-cocoa focus:border-saffron focus:outline-none"
             >

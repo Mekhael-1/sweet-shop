@@ -1,0 +1,11 @@
+// Target schema for PostgreSQL. The demo API uses in-memory data; swap the store for Prisma.
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+model Product { id String @id @default(cuid()); slug String @unique; nameAr String; nameEn String; descAr String; descEn String
+  category String; basePrice Int; image String; stock Int; flavor String; glutenFree Boolean; sugarFree Boolean
+  allergens String[]; bestSeller Boolean @default(false); sizes Size[]; items OrderItem[] }
+model Size { id String @id @default(cuid()); productId String; product Product @relation(fields:[productId],references:[id]); labelAr String; labelEn String; priceDelta Int }
+model Order { id String @id @default(cuid()); status String @default("pending"); total Int; discount Int @default(0); fulfillment String; slot DateTime
+  customerName String; phone String; address String?; couponCode String?; createdAt DateTime @default(now()); items OrderItem[] }
+model OrderItem { id String @id @default(cuid()); orderId String; order Order @relation(fields:[orderId],references:[id]); productId String; product Product @relation(fields:[productId],references:[id]); sizeId String; qty Int; unitPrice Int }
+model Coupon { code String @id; percent Int; active Boolean @default(true) }

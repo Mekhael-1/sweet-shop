@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFF5F7"/>
+      <stop offset="100%" stop-color="#F2E0E3"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#9D3B4D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9D3B4D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2B1810" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="744" rx="28" fill="none" stroke="#9D3B4D" stroke-opacity="0.18" stroke-width="1.5"/>
+  
+  <ellipse cx="400" cy="441" rx="215" ry="189.2" fill="#2B1810" fill-opacity="0.06"/>
+  <circle cx="400" cy="415" r="215" fill="#FFFDF9" stroke="#E5D9CA" stroke-width="3" filter="url(#soft)"/>
+  <circle cx="400" cy="415" r="193" fill="none" stroke="#C88A36" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+    <g filter="url(#soft)">
+      <polygon points="270,455 520,455 520,485 270,485" fill="#A66527"/>
+      <polygon points="270,340 520,340 520,455 270,455" fill="#FFF8EE" stroke="#E5D9CA" stroke-width="2"/>
+      <path d="M270,340 Q395,295 520,340 L520,375 Q465,388 430,368 Q390,395 345,368 Q305,388 270,368 Z" fill="#9D3B4D"/>
+      <circle cx="385" cy="312" r="24" fill="#7E2435"/>
+      <circle cx="422" cy="320" r="20" fill="#B54458"/>
+      <circle cx="352" cy="324" r="16" fill="#2B1810"/>
+      <path d="M402,286 Q425,268 436,288 Q416,296 402,286 Z" fill="#7F9B52"/>
+    </g>
+</svg>

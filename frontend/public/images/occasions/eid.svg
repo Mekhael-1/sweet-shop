@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#2B1810"/>
+      <stop offset="100%" stop-color="#4A2B1D"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#C88A36" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C88A36" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2B1810" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+  <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#C88A36" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M90,740 L90,260 A210,210 0 0,1 510,260 L510,740 Z" fill="none" stroke="#C88A36" stroke-opacity="0.24" stroke-width="2"/><path d="M335,280 A110,110 0 1,0 410,455 A88,88 0 1,1 335,280 Z" fill="#E8B45E" filter="url(#soft)"/><circle cx="380" cy="340" r="14" fill="#FFFDF9"/>
+</svg>

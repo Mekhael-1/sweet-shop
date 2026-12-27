@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFF7EB"/>
+      <stop offset="100%" stop-color="#EFE0C9"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#C88A36" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C88A36" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2B1810" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="744" rx="28" fill="none" stroke="#C88A36" stroke-opacity="0.18" stroke-width="1.5"/>
+  
+    <g filter="url(#soft)">
+      <ellipse cx="400" cy="480" rx="185" ry="60" fill="#E5D9CA"/>
+      <path d="M235,345 Q235,515 400,515 Q565,515 565,345 Z" fill="#FFFDF9" stroke="#D9C8B4" stroke-width="4"/>
+      <ellipse cx="400" cy="345" rx="165" ry="52" fill="#E7B773" stroke="#C88A36" stroke-width="4"/>
+      <path d="M275,342 Q335,305 395,340 Q450,310 515,345" fill="none" stroke="#9B5F18" stroke-width="10" stroke-linecap="round" stroke-opacity="0.5"/>
+      <ellipse cx="355" cy="336" rx="18" ry="10" fill="#7F9B52" transform="rotate(-15 355 336)"/>
+      <ellipse cx="440" cy="344" rx="20" ry="11" fill="#FFF0D4" stroke="#B67A3C" stroke-width="2" transform="rotate(12 440 344)"/>
+      <circle cx="400" cy="328" r="10" fill="#593B2E"/>
+    </g>
+</svg>

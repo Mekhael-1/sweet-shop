@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFF5F7"/>
+      <stop offset="100%" stop-color="#F2E0E3"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#9D3B4D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9D3B4D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2B1810" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="744" rx="28" fill="none" stroke="#9D3B4D" stroke-opacity="0.18" stroke-width="1.5"/>
+  
+  <ellipse cx="400" cy="441" rx="215" ry="189.2" fill="#2B1810" fill-opacity="0.06"/>
+  <circle cx="400" cy="415" r="215" fill="#FFFDF9" stroke="#E5D9CA" stroke-width="3" filter="url(#soft)"/>
+  <circle cx="400" cy="415" r="193" fill="none" stroke="#C88A36" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+    <g filter="url(#soft)">
+      <g transform="translate(310,335) rotate(-10)">
+        <rect x="-75" y="-40" width="150" height="44" rx="22" fill="#D9A7A0"/>
+        <rect x="-70" y="0" width="140" height="16" rx="6" fill="#9D3B4D"/>
+        <rect x="-75" y="14" width="150" height="36" rx="18" fill="#D9A7A0"/>
+      </g>
+      <g transform="translate(475,355) rotate(8)">
+        <rect x="-75" y="-40" width="150" height="44" rx="22" fill="#9EC166"/>
+        <rect x="-70" y="0" width="140" height="16" rx="6" fill="#4F6B2B"/>
+        <rect x="-75" y="14" width="150" height="36" rx="18" fill="#9EC166"/>
+      </g>
+      <g transform="translate(395,435)">
+        <rect x="-80" y="-42" width="160" height="46" rx="23" fill="#E8C27A"/>
+        <rect x="-74" y="0" width="148" height="18" rx="6" fill="#593B2E"/>
+        <rect x="-80" y="16" width="160" height="38" rx="19" fill="#E8C27A"/>
+      </g>
+    </g>
+</svg>

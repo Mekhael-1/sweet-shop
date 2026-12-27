@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FDF7EE"/>
+      <stop offset="100%" stop-color="#EFE2D1"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#C88A36" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C88A36" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2B1810" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="744" rx="28" fill="none" stroke="#C88A36" stroke-opacity="0.18" stroke-width="1.5"/>
+  
+    <g filter="url(#soft)">
+      <rect x="220" y="295" width="360" height="245" rx="26" fill="#2B1810"/>
+      <rect x="208" y="265" width="384" height="72" rx="18" fill="#3E2318" stroke="#C88A36" stroke-width="3"/>
+      <rect x="378" y="265" width="44" height="275" fill="#C88A36"/>
+      <path d="M400,265 Q340,200 315,245 Q355,268 400,265 Q445,200 485,245 Q445,268 400,265 Z" fill="#C88A36"/>
+    </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "sweet-shop",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:api": "npm -w backend run dev",
+    "dev:web": "npm -w frontend run dev",
+    "typecheck": "npm -w backend run typecheck && npm -w frontend run typecheck",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "images": "node scripts/generate-images.mjs"
+  }
+}

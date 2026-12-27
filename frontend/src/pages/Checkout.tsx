@@ -260,7 +260,7 @@ export default function Checkout() {
               </span>
               <div className="flex gap-2">
                 <input
-                  className={inp}
+                  className={`${inp} min-w-0 flex-1`}
                   placeholder="SWEET10 / EID20"
                   value={f.coupon}
                   onChange={e => setF({ ...f, coupon: e.target.value })}

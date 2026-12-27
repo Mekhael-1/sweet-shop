@@ -129,7 +129,7 @@ export default function Home() {
           className="pointer-events-none absolute -top-24 end-10 size-96 rounded-full bg-saffron/15 blur-3xl"
         />
 
-        <div className="relative mx-auto grid min-h-[82vh] max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:py-20">
+        <div className="relative mx-auto grid min-h-[64vh] max-w-7xl items-center gap-8 px-4 pb-16 pt-10 sm:min-h-[75vh] md:min-h-[82vh] md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:px-8 md:py-20">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -195,6 +195,36 @@ export default function Home() {
                 <Gift className="size-4 text-saffron" />
                 <span>{t('heroSecondary')}</span>
               </Link>
+            </motion.div>
+
+            {/* Mobile Visual Signature Strip (replaces hidden desktop 3D collage) */}
+            <motion.div
+              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+              className="grid grid-cols-3 gap-2.5 pt-2 md:hidden"
+            >
+              {[
+                { key: 'kunafa', ar: 'كنافة نابلسية', en: 'Kunafa', price: 220 },
+                { key: 'baklava', ar: 'بقلاوة فستق', en: 'Baklava', price: 280 },
+                { key: 'qatayef', ar: 'قطايف قشطة', en: 'Qatayef', price: 130 },
+              ].map(item => (
+                <Link
+                  key={item.key}
+                  to={`/product/${item.key}`}
+                  className="overflow-hidden rounded-2xl border border-saffron/35 bg-obsidian/75 p-1.5 backdrop-blur-sm transition hover:border-saffron"
+                >
+                  <PatisserieImage
+                    src={IMG.product(item.key)}
+                    alt={l({ ar: item.ar, en: item.en })}
+                    className="aspect-square w-full rounded-xl"
+                  />
+                  <div className="flex items-center justify-between gap-1 px-1 pt-1.5 text-[10px] font-bold">
+                    <span className="truncate text-obsidian-ink">
+                      {l({ ar: item.ar, en: item.en })}
+                    </span>
+                    <span className="shrink-0 text-saffron tabular-nums">{item.price}</span>
+                  </div>
+                </Link>
+              ))}
             </motion.div>
           </motion.div>
 
@@ -394,11 +424,11 @@ export default function Home() {
               </div>
 
               {/* Artful Trio Mosaic Preview */}
-              <div className="flex shrink-0 -space-x-4 rtl:space-x-reverse">
+              <div className="flex shrink-0 justify-center -space-x-3 pt-2 sm:-space-x-4 md:justify-end">
                 {(['baklava', 'kunafa', 'macaron'] as const).map((key, idx) => (
                   <div
                     key={key}
-                    className={`size-20 overflow-hidden rounded-2xl border-2 border-saffron/60 bg-obsidian shadow-lg transition-transform duration-500 group-hover:scale-105 ${
+                    className={`size-16 overflow-hidden rounded-2xl border-2 border-saffron/60 bg-obsidian shadow-lg transition-transform duration-500 group-hover:scale-105 sm:size-20 ${
                       idx === 1 ? '-translate-y-2 z-10' : 'translate-y-1'
                     }`}
                   >
@@ -508,7 +538,7 @@ export default function Home() {
               <div
                 key={p.id}
                 dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                className="group flex w-64 shrink-0 flex-col overflow-hidden rounded-[1.75rem] border border-line/90 bg-ivory/92 p-2 text-start shadow-xs backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-saffron hover:shadow-lg"
+                className="group flex w-56 shrink-0 flex-col overflow-hidden rounded-[1.75rem] border border-line/90 bg-ivory/92 p-2 text-start shadow-xs backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-saffron hover:shadow-lg sm:w-64"
               >
                 <button
                   type="button"
@@ -623,22 +653,22 @@ export default function Home() {
               })}
             </p>
 
-            <div className="grid grid-cols-3 gap-3 py-2 text-center">
-              <div className="rounded-2xl border border-line bg-sugar/75 p-3">
-                <p className="font-display text-2xl font-bold text-berry tabular-nums">28+</p>
-                <p className="text-[11px] font-semibold text-espresso/75">
+            <div className="grid grid-cols-3 gap-2 py-2 text-center sm:gap-3">
+              <div className="rounded-2xl border border-line bg-sugar/75 p-2 sm:p-3">
+                <p className="font-display text-xl font-bold text-berry tabular-nums sm:text-2xl">28+</p>
+                <p className="text-[10px] font-semibold text-espresso/75 sm:text-[11px]">
                   {l({ ar: 'وصفة يومية', en: 'Daily Creations' })}
                 </p>
               </div>
-              <div className="rounded-2xl border border-line bg-sugar/75 p-3">
-                <p className="font-display text-2xl font-bold text-cocoa tabular-nums">05:00</p>
-                <p className="text-[11px] font-semibold text-espresso/75">
+              <div className="rounded-2xl border border-line bg-sugar/75 p-2 sm:p-3">
+                <p className="font-display text-xl font-bold text-cocoa tabular-nums sm:text-2xl">05:00</p>
+                <p className="text-[10px] font-semibold text-espresso/75 sm:text-[11px]">
                   {l({ ar: 'موعد الخَبز', en: 'Dawn Oven' })}
                 </p>
               </div>
-              <div className="rounded-2xl border border-line bg-sugar/75 p-3">
-                <p className="font-display text-2xl font-bold text-pistachio tabular-nums">100%</p>
-                <p className="text-[11px] font-semibold text-espresso/75">
+              <div className="rounded-2xl border border-line bg-sugar/75 p-2 sm:p-3">
+                <p className="font-display text-xl font-bold text-pistachio tabular-nums sm:text-2xl">100%</p>
+                <p className="text-[10px] font-semibold text-espresso/75 sm:text-[11px]">
                   {l({ ar: 'مكونات طبيعية', en: 'Pure Butter' })}
                 </p>
               </div>

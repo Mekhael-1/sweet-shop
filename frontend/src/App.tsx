@@ -127,7 +127,7 @@ export default function App() {
   };
 
   return (
-    <div className="atelier-canvas relative flex min-h-screen flex-col text-cocoa">
+    <div className="atelier-canvas relative flex min-h-dvh flex-col text-cocoa">
       {/* Warm Caramel Amber & Roasted Chestnut Patisserie Backdrop */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <img
@@ -139,12 +139,12 @@ export default function App() {
         <motion.div
           animate={{ x: [0, 28, 0], y: [0, -20, 0], scale: [1, 1.06, 1] }}
           transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -end-28 -top-24 size-[34rem] rounded-full bg-saffron/18 blur-[110px]"
+          className="absolute -end-28 -top-24 size-72 rounded-full bg-saffron/18 blur-3xl md:size-[34rem] md:blur-[110px]"
         />
         <motion.div
           animate={{ x: [0, -24, 0], y: [0, 24, 0], scale: [1, 1.08, 1] }}
           transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -start-32 bottom-8 size-[30rem] rounded-full bg-berry/12 blur-[120px]"
+          className="absolute -start-32 bottom-8 size-64 rounded-full bg-berry/12 blur-3xl md:size-[30rem] md:blur-[120px]"
         />
       </div>
 
@@ -171,19 +171,19 @@ export default function App() {
       </div>
 
       {/* Sticky Floating Glassmorphic Header */}
-      <header className="sticky top-0 z-30 px-3 pt-2.5 md:px-6">
-        <div className="glass-panel mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-line/90 bg-ivory/80 px-4 py-2.5 shadow-[0_12px_36px_-14px_rgba(9,6,8,0.45)] md:px-6">
-          <Link to="/" className="group flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-full border border-saffron/55 bg-parchment font-body text-lg font-bold leading-none text-berry shadow-xs transition-transform group-hover:scale-105">
+      <header className="sticky top-0 z-30 px-2.5 pt-2 sm:px-3 sm:pt-2.5 md:px-6">
+        <div className="glass-panel mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full border border-line/90 bg-ivory/80 px-3 py-2 shadow-[0_12px_36px_-14px_rgba(9,6,8,0.45)] sm:gap-4 sm:px-4 sm:py-2.5 md:px-6">
+          <Link to="/" className="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-saffron/55 bg-parchment font-body text-base font-bold leading-none text-berry shadow-xs transition-transform group-hover:scale-105 sm:size-9 sm:text-lg">
               <span className={lang === 'ar' ? '-translate-y-0.5' : ''}>
                 {lang === 'ar' ? 'ح' : 'H'}
               </span>
             </span>
             <div className="leading-none">
-              <span className="block font-display text-2xl font-bold tracking-tight text-cocoa">
+              <span className="block font-display text-xl font-bold tracking-tight text-cocoa sm:text-2xl">
                 {lang === 'ar' ? 'حلاوة' : 'Halawa'}
               </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.26em] text-saffron">
+              <span className="hidden text-[9px] font-semibold uppercase tracking-[0.26em] text-saffron sm:block">
                 Patisserie
               </span>
             </div>
@@ -213,14 +213,14 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 text-sm font-medium">
+          <div className="flex shrink-0 items-center gap-1.5 text-sm font-medium sm:gap-2">
             {/* Search toggle */}
             <button
               type="button"
               onClick={() => setSearchOpen(s => !s)}
               aria-label={t('search')}
               title="Ctrl+K"
-              className="flex size-9 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa transition hover:border-saffron"
+              className="flex size-8 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa transition hover:border-saffron sm:size-9"
             >
               {searchOpen ? <X className="size-4" /> : <Search className="size-4" />}
             </button>
@@ -230,7 +230,7 @@ export default function App() {
               type="button"
               onClick={() => setTheme(th => (th === 'caramel' ? 'latte' : 'caramel'))}
               aria-label={theme === 'caramel' ? 'Switch to light honey latte theme' : 'Switch to warm caramel bronze theme'}
-              className="flex size-9 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa transition hover:border-saffron"
+              className="hidden size-9 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa transition hover:border-saffron sm:flex"
             >
               {theme === 'caramel' ? <Sun className="size-4 text-saffron" /> : <Moon className="size-4 text-berry" />}
             </button>
@@ -240,7 +240,7 @@ export default function App() {
               type="button"
               onClick={toggle}
               aria-label="language"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-sugar/85 px-3 text-xs font-semibold text-cocoa transition hover:border-saffron"
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-line bg-sugar/85 px-3 text-xs font-semibold text-cocoa transition hover:border-saffron sm:inline-flex"
             >
               <Globe className="size-3.5 text-saffron" />
               <span>{lang === 'ar' ? 'EN' : 'عربي'}</span>
@@ -260,7 +260,7 @@ export default function App() {
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={() => setOpen(true)}
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-berry px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-saffron hover:text-obsidian"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-berry px-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-saffron hover:text-obsidian sm:h-9 sm:gap-2 sm:px-3.5"
             >
               <ShoppingBag className="size-3.5" />
               <span className="hidden sm:inline">{t('cart')}</span>
@@ -281,7 +281,7 @@ export default function App() {
               onClick={() => setMenu(!menu)}
               aria-expanded={menu}
               aria-label="menu"
-              className="flex size-9 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa md:hidden"
+              className="flex size-8 items-center justify-center rounded-full border border-line bg-sugar/85 text-cocoa sm:size-9 md:hidden"
             >
               {menu ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
@@ -373,6 +373,30 @@ export default function App() {
               exit={{ height: 0, opacity: 0 }}
               className="glass-panel mx-auto mt-2 flex max-w-7xl flex-col gap-1 overflow-hidden rounded-3xl border border-line bg-ivory/95 px-4 py-3 shadow-xl md:hidden"
             >
+              {/* Quick Theme + Language Controls for Small Screens */}
+              <div className="mb-1 flex items-center justify-between gap-2 border-b border-line/70 pb-2.5 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => setTheme(th => (th === 'caramel' ? 'latte' : 'caramel'))}
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-sugar px-3 py-2 text-xs font-semibold text-cocoa"
+                >
+                  {theme === 'caramel' ? <Sun className="size-3.5 text-saffron" /> : <Moon className="size-3.5 text-berry" />}
+                  <span>
+                    {theme === 'caramel'
+                      ? l({ ar: 'الوضع الفاتح', en: 'Light Theme' })
+                      : l({ ar: 'الوضع الدافئ', en: 'Caramel Theme' })}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggle}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-sugar px-4 py-2 text-xs font-semibold text-cocoa"
+                >
+                  <Globe className="size-3.5 text-saffron" />
+                  <span>{lang === 'ar' ? 'EN' : 'عربي'}</span>
+                </button>
+              </div>
+
               {[
                 ...links,
                 ['/account', t('account')],
@@ -460,7 +484,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className={`fixed end-5 z-40 flex items-center gap-3 rounded-2xl border border-line bg-ivory p-3 shadow-2xl ${
+            className={`fixed inset-x-4 z-40 flex items-center justify-between gap-3 rounded-2xl border border-line bg-ivory p-3 shadow-2xl sm:inset-x-auto sm:end-5 sm:max-w-sm ${
               showMobileBagBar ? 'bottom-20 md:bottom-5' : 'bottom-5'
             }`}
           >
@@ -470,12 +494,12 @@ export default function App() {
               fallbackLabel={l(lastAdded.name)}
               className="size-12 shrink-0 rounded-xl"
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1 text-[11px] font-bold text-pistachio">
-                <Check className="size-3.5" />
+                <Check className="size-3.5 shrink-0" />
                 {t('added')}
               </p>
-              <p className="max-w-[160px] truncate font-display text-sm font-semibold text-cocoa">
+              <p className="truncate font-display text-sm font-semibold text-cocoa">
                 {l(lastAdded.name)}
               </p>
             </div>
@@ -485,7 +509,7 @@ export default function App() {
                 dismissAdded();
                 setOpen(true);
               }}
-              className="rounded-full bg-cocoa px-3.5 py-1.5 text-xs font-semibold text-sugar transition hover:bg-berry"
+              className="shrink-0 rounded-full bg-cocoa px-3.5 py-1.5 text-xs font-semibold text-sugar transition hover:bg-berry"
             >
               {t('cart')}
             </button>
@@ -543,7 +567,7 @@ export default function App() {
       </AnimatePresence>
 
       {/* Luxury Editorial Footer */}
-      <footer className="relative z-10 mt-20 border-t border-line bg-obsidian text-obsidian-ink">
+      <footer className={`relative z-10 mt-20 border-t border-line bg-obsidian text-obsidian-ink ${showMobileBagBar ? 'pb-16 md:pb-0' : ''}`}>
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:px-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">

@@ -85,14 +85,14 @@ export default function CartDrawer() {
             role="dialog"
             aria-modal="true"
             aria-label={t('cart')}
-            className="fixed inset-y-0 end-0 z-50 flex w-full max-w-md flex-col border-s border-line bg-sugar shadow-2xl"
+            className="fixed inset-y-0 end-0 z-50 flex h-dvh max-h-dvh w-full max-w-md flex-col border-s border-line bg-sugar shadow-2xl"
             initial={{ x: from }}
             animate={{ x: 0 }}
             exit={{ x: from }}
             transition={{ type: 'spring', damping: 30, stiffness: 310 }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-line bg-ivory px-6 py-4">
+            <div className="flex items-center justify-between border-b border-line bg-ivory px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="size-5 text-berry" />
                 <h2 className="font-display text-2xl text-cocoa">{t('cart')}</h2>

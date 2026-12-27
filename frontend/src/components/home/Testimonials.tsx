@@ -32,7 +32,7 @@ export default function Testimonials() {
           <figure
             key={x.id}
             dir={lang === 'ar' ? 'rtl' : 'ltr'}
-            className="flex w-[320px] shrink-0 flex-col justify-between rounded-[2rem] border border-line bg-ivory/90 p-6 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-saffron/55 hover:shadow-lg sm:w-[360px]"
+            className="flex w-[280px] shrink-0 flex-col justify-between rounded-[2rem] border border-line bg-ivory/90 p-5 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-saffron/55 hover:shadow-lg sm:w-[360px] sm:p-6"
           >
             <div>
               <div className="flex items-center justify-between">

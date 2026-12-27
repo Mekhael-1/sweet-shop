@@ -147,7 +147,7 @@ export default function ProductPage() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-display text-4xl leading-tight text-cocoa md:text-5xl">
+            <h1 className="font-display text-3xl leading-tight text-cocoa sm:text-4xl md:text-5xl">
               {l(p.name)}
             </h1>
             <p className="text-sm leading-relaxed text-espresso">{l(p.description)}</p>
@@ -271,7 +271,7 @@ export default function ProductPage() {
                 whileTap={{ scale: 0.97 }}
                 disabled={!p.stock}
                 onClick={() => {
-                  add(p, size, false, qty);
+                  add(p, size || p.sizes[0]?.id || 's', false, qty);
                   setAdded(true);
                   setTimeout(() => setAdded(false), 1800);
                 }}
@@ -290,7 +290,7 @@ export default function ProductPage() {
             </div>
 
             {/* Freshness & Gift Care Strip */}
-            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-line/80 bg-sugar/65 p-3 text-center text-[11px] text-espresso/85">
+            <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-line/80 bg-sugar/65 p-2.5 text-center text-[10px] text-espresso/85 sm:gap-2 sm:p-3 sm:text-[11px]">
               <div className="flex flex-col items-center gap-1">
                 <Flame className="size-4 text-saffron" />
                 <span>{l({ ar: 'خَبز يومي طازج', en: 'Baked Daily' })}</span>

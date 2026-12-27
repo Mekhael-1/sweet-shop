@@ -60,7 +60,7 @@ export default function QuickViewModal({ product, onClose }: Props) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
             onClick={e => e.stopPropagation()}
-            className="relative grid w-full max-w-3xl overflow-hidden rounded-3xl border border-line bg-ivory shadow-2xl md:grid-cols-[1.05fr_1fr]"
+            className="relative grid max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line bg-ivory shadow-2xl md:grid-cols-[1.05fr_1fr] md:overflow-hidden"
           >
             <div className="absolute end-4 top-4 z-10 flex items-center gap-2">
               <button
@@ -85,12 +85,12 @@ export default function QuickViewModal({ product, onClose }: Props) {
               </button>
             </div>
 
-            <div className="relative aspect-square md:aspect-auto md:h-full">
+            <div className="relative aspect-[4/3] shrink-0 md:aspect-auto md:h-full">
               <PatisserieImage
                 src={product.image}
                 alt={l(product.name)}
                 fallbackLabel={l(product.name)}
-                className="size-full min-h-[260px]"
+                className="size-full min-h-[200px] md:min-h-[260px]"
               />
               <div className="absolute start-4 top-4 flex flex-wrap gap-1.5">
                 {product.bestSeller && (
@@ -192,7 +192,7 @@ export default function QuickViewModal({ product, onClose }: Props) {
                     whileTap={{ scale: 0.97 }}
                     disabled={product.stock === 0}
                     onClick={() => {
-                      add(product, sizeId || product.sizes[0].id);
+                      add(product, sizeId || product.sizes[0]?.id || 's');
                       setJustAdded(true);
                       setTimeout(() => setJustAdded(false), 1600);
                     }}

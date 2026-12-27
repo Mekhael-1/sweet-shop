@@ -90,15 +90,15 @@ export default function Catering() {
           alt={t('catering')}
           className="absolute inset-0 size-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/95 via-obsidian/88 to-obsidian/70 md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-obsidian md:via-obsidian/90 md:to-obsidian/65" />
 
-        <div className="relative grid items-center gap-8 p-7 md:grid-cols-[1.25fr_0.9fr] md:p-12">
+        <div className="relative grid items-center gap-6 p-5 sm:gap-8 sm:p-7 md:grid-cols-[1.25fr_0.9fr] md:p-12">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-saffron/45 bg-obsidian-ink/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-saffron backdrop-blur-md">
               <Crown className="size-3.5" />
               {l({ ar: 'ضيافة الموائد والمناسبات', en: 'Bespoke Event Hospitality' })}
             </span>
-            <h1 className="font-display text-4xl leading-tight md:text-5xl">
+            <h1 className="font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
               {l({
                 ar: 'بوفيهات حلويات تليق بلحظاتكم الاستثنائية',
                 en: 'Signature Dessert Tables Framed for Memorable Gatherings',
@@ -294,7 +294,7 @@ export default function Catering() {
                 en: 'Our concierge will contact you within 2 hours to finalize sweets curation and presentation.',
               })}
             </p>
-            <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-3 rounded-2xl border border-obsidian-ink/15 bg-obsidian-ink/10 p-4 text-xs">
+            <div className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-3 rounded-2xl border border-obsidian-ink/15 bg-obsidian-ink/10 p-4 text-xs sm:grid-cols-3">
               <div>
                 <p className="text-obsidian-ink/60">{l({ ar: 'رقم الطلب', en: 'Ref' })}</p>
                 <p className="mt-0.5 font-bold text-saffron tabular-nums">#{done.id.slice(0, 8)}</p>
@@ -434,7 +434,7 @@ export default function Catering() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <input
                     type="range"
                     min={10}
@@ -442,7 +442,7 @@ export default function Catering() {
                     step={5}
                     value={Math.min(300, Math.max(10, f.guests || 10))}
                     onChange={e => setF({ ...f, guests: +e.target.value })}
-                    className="h-2 flex-1 cursor-pointer accent-saffron"
+                    className="h-2 min-w-0 flex-1 cursor-pointer accent-saffron"
                   />
                   <input
                     required
@@ -450,7 +450,7 @@ export default function Catering() {
                     min={10}
                     value={f.guests}
                     onChange={e => setF({ ...f, guests: +e.target.value })}
-                    className="w-24 rounded-xl border border-line bg-ivory px-3 py-2 text-center text-sm font-bold text-cocoa tabular-nums focus:border-saffron focus:outline-none"
+                    className="w-20 shrink-0 rounded-xl border border-line bg-ivory px-2.5 py-2 text-center text-sm font-bold text-cocoa tabular-nums focus:border-saffron focus:outline-none sm:w-24 sm:px-3"
                   />
                 </div>
               </div>

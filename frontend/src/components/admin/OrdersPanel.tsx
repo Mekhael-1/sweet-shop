@@ -110,7 +110,7 @@ export default function OrdersPanel({ onError, onMutate }: { onError: (e: unknow
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-ivory p-3">
-        <div className="relative min-w-[200px] flex-1">
+        <div className="relative w-full min-w-0 sm:min-w-[200px] sm:flex-1">
           <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-espresso/50" />
           <input
             value={q}

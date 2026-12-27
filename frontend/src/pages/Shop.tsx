@@ -188,7 +188,7 @@ export default function Shop() {
 
       {/* Search, Sort, Price Budget & Dietary Bar */}
       <div className="glass-panel mb-8 flex flex-wrap items-center justify-between gap-3 rounded-[2rem] border border-line bg-ivory/85 p-3.5 shadow-sm">
-        <div className="relative min-w-[220px] flex-1">
+        <div className="relative w-full min-w-0 sm:min-w-[220px] sm:flex-1">
           <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-espresso/50" />
           <input
             value={f.search}
@@ -222,7 +222,7 @@ export default function Shop() {
             value={f.maxPrice}
             onChange={e => setF(prev => ({ ...prev, maxPrice: e.target.value }))}
             aria-label="Maximum price"
-            className="rounded-full border border-line bg-sugar px-3.5 py-2 text-xs font-semibold text-cocoa focus:border-saffron focus:outline-none"
+            className="max-w-full rounded-full border border-line bg-sugar px-3.5 py-2 text-xs font-semibold text-cocoa focus:border-saffron focus:outline-none"
           >
             <option value="">{l({ ar: 'كل الأسعار', en: 'Any Price' })}</option>
             <option value="100">{l({ ar: 'حتى ١٠٠ ج.م', en: 'Up to 100 EGP' })}</option>

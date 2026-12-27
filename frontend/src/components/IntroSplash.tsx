@@ -126,7 +126,7 @@ export default function IntroSplash() {
           className="relative z-10 flex size-full flex-col items-center justify-center px-6 text-center text-[#FAF4EC]"
         >
           {/* Ornamental SVG Crest */}
-          <div className="relative mb-6 flex size-28 items-center justify-center">
+          <div className="relative mb-5 flex size-24 items-center justify-center sm:mb-6 sm:size-28">
             <svg viewBox="0 0 120 120" className="absolute inset-0 size-full -rotate-90">
               <motion.circle
                 cx="60"
@@ -179,7 +179,7 @@ export default function IntroSplash() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.55 }}
-            className="mt-2 font-display text-5xl font-bold tracking-wide text-[#FAF4EC] sm:text-6xl"
+            className="mt-2 font-display text-3xl font-bold tracking-wide text-[#FAF4EC] sm:text-5xl md:text-6xl"
           >
             {lang === 'ar' ? 'حلاوة للحلويات الفاخرة' : 'Halawa Patisserie'}
           </motion.h1>

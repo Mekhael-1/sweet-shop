@@ -47,6 +47,7 @@ body {
   font-family: var(--font-body);
   overflow-x: clip;
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
@@ -93,6 +94,13 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-saffron);
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

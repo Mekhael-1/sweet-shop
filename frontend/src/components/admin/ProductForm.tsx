@@ -98,13 +98,13 @@ export default function ProductForm({ product: p, onClose, onSave }: Props) {
     </label>
   );
 
-  const previewUrl = s.image || `/images/products/${s.id || 'baklava'}.svg`;
+  const previewUrl = s.image || `/images/products/${s.id || 'baklava'}.jpg`;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 grid place-items-center overflow-auto bg-cocoa/55 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 grid place-items-center overflow-auto bg-cocoa/55 p-3 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <motion.form
@@ -114,7 +114,7 @@ export default function ProductForm({ product: p, onClose, onSave }: Props) {
         animate={{ y: 0, scale: 1 }}
         onClick={e => e.stopPropagation()}
         onSubmit={submit}
-        className="w-full max-w-2xl space-y-4 rounded-3xl border border-line bg-ivory p-6 shadow-2xl"
+        className="max-h-[92dvh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-3xl border border-line bg-ivory p-5 shadow-2xl sm:p-6"
       >
         <div className="flex items-center justify-between border-b border-line pb-3">
           <h2 className="font-display text-2xl text-cocoa">
@@ -139,7 +139,7 @@ export default function ProductForm({ product: p, onClose, onSave }: Props) {
             className="size-20 shrink-0 rounded-xl border border-line"
           />
           <div className="flex-1">
-            {txt('image', l({ ar: 'مسار الصورة', en: 'Image path' }), `/images/products/${s.id || 'id'}.svg`)}
+            {txt('image', l({ ar: 'مسار الصورة', en: 'Image path' }), `/images/products/${s.id || 'id'}.jpg`)}
           </div>
         </div>
 

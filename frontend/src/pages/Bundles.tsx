@@ -76,15 +76,15 @@ export default function Bundles() {
           alt={t('bundles')}
           className="absolute inset-0 size-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/92 to-obsidian/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/95 via-obsidian/88 to-obsidian/70 md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-obsidian md:via-obsidian/92 md:to-obsidian/65" />
 
-        <div className="relative grid items-center gap-8 p-7 md:grid-cols-[1.3fr_0.9fr] md:p-12">
+        <div className="relative grid items-center gap-6 p-5 sm:gap-8 sm:p-7 md:grid-cols-[1.3fr_0.9fr] md:p-12">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-saffron/40 bg-obsidian-ink/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-saffron backdrop-blur-md">
               <Gift className="size-3.5" />
               {l({ ar: 'تشكيلات هدايا فاخرة', en: 'Signature Gift Atelier' })}
             </span>
-            <h1 className="font-display text-4xl leading-tight md:text-5xl">{t('bundles')}</h1>
+            <h1 className="font-display text-3xl leading-tight sm:text-4xl md:text-5xl">{t('bundles')}</h1>
             <p className="max-w-xl text-sm leading-relaxed text-obsidian-ink/80 md:text-base">
               {l({
                 ar: 'علب مختارة بعناية من أشهر أصنافنا الشرقية والغربية، مغلفة بشريط الحرير الذهبي وجاهزة للإهداء بخصومات خاصة على المجموعة.',
@@ -277,7 +277,7 @@ export default function Bundles() {
               </div>
 
               {/* Bottom Tactile Pricing & CTA Capsule */}
-              <div className="mx-2 mb-1 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-parchment/60 p-3 ps-4">
+              <div className="mx-1 mb-1 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-parchment/60 p-3 sm:mx-2 sm:ps-4">
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-3xl font-bold text-cocoa tabular-nums">

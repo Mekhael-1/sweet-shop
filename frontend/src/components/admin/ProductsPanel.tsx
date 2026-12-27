@@ -79,8 +79,8 @@ export default function ProductsPanel({ onError, onMutate }: { onError: (e: unkn
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-ivory p-3">
-        <div className="flex min-w-[200px] flex-1 flex-wrap items-center gap-2">
-          <div className="relative min-w-[180px] flex-1">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:min-w-[200px] sm:flex-1">
+          <div className="relative min-w-[140px] flex-1">
             <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-espresso/50" />
             <input
               value={q}
@@ -126,7 +126,7 @@ export default function ProductsPanel({ onError, onMutate }: { onError: (e: unkn
       </div>
 
       <div className="overflow-x-auto rounded-3xl border border-line bg-ivory shadow-xs">
-        <table className="w-full text-start text-xs">
+        <table className="w-full min-w-[600px] text-start text-xs">
           <thead className="border-b border-line bg-sugar/70 text-[11px] uppercase tracking-wider text-espresso">
             <tr>
               <th className="px-4 py-3.5 text-start">{l({ ar: 'المنتج', en: 'Product' })}</th>

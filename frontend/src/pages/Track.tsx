@@ -233,7 +233,7 @@ export default function Track() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 md:px-8 md:py-14">
       {/* Obsidian Live Concierge Header & Search Console */}
-      <section className="relative overflow-hidden rounded-[2.25rem] border border-saffron/40 bg-obsidian p-6 text-obsidian-ink shadow-2xl md:p-10">
+      <section className="relative overflow-hidden rounded-[2.25rem] border border-saffron/40 bg-obsidian p-5 text-obsidian-ink shadow-2xl sm:p-6 md:p-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -end-20 -top-20 size-72 rounded-full bg-saffron/15 blur-3xl"
@@ -283,20 +283,19 @@ export default function Track() {
             }}
             className="flex items-center gap-2 rounded-full border border-obsidian-ink/20 bg-obsidian-ink/10 p-1.5 backdrop-blur-md focus-within:border-saffron"
           >
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-saffron" />
               <input
                 value={id}
                 onChange={e => setId(e.target.value)}
                 placeholder="ORD-..."
-                dir="ltr"
                 className="w-full bg-transparent py-2.5 ps-11 pe-4 text-sm text-obsidian-ink placeholder:text-obsidian-ink/45 focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !id.trim()}
-              className="rounded-full bg-saffron px-7 py-2.5 text-xs font-bold text-obsidian shadow-md transition hover:bg-obsidian-ink disabled:opacity-45"
+              className="shrink-0 rounded-full bg-saffron px-5 py-2.5 text-xs font-bold text-obsidian shadow-md transition hover:bg-obsidian-ink disabled:opacity-45 sm:px-7"
             >
               {loading ? '...' : l({ ar: 'تتبع الآن', en: 'Track Order' })}
             </button>

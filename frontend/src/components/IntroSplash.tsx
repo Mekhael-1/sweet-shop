@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { IMG } from '@shared/assets';
+import { assetUrl } from '../lib/assets';
 import { useI18n } from '../lib/i18n';
 
 export default function IntroSplash() {
@@ -75,7 +76,7 @@ export default function IntroSplash() {
           className="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-saffron/30 bg-[#0B0609]"
         >
           <img
-            src={IMG.hero}
+            src={assetUrl(IMG.hero)}
             alt=""
             className="h-full w-[200%] max-w-none object-cover opacity-20 blur-[2px]"
           />
@@ -98,7 +99,7 @@ export default function IntroSplash() {
           className="absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l border-saffron/30 bg-[#0B0609]"
         >
           <img
-            src={IMG.hero}
+            src={assetUrl(IMG.hero)}
             alt=""
             className="h-full w-[200%] max-w-none -translate-x-1/2 object-cover opacity-20 blur-[2px]"
           />

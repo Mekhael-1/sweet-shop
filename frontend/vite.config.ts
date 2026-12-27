@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const apiTarget = process.env.API_URL ?? 'http://127.0.0.1:4000';
 
 export default defineConfig({
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwind()],
   resolve: { alias: { '@shared': fileURLToPath(new URL('../shared/src', import.meta.url)) } },
   server: { proxy: { '/api': apiTarget } },

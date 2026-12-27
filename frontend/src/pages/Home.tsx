@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import type { Category, Product } from '@shared/types';
 import { IMG } from '@shared/assets';
+import { assetUrl } from '../lib/assets';
 import { api } from '../lib/api';
 import { useI18n } from '../lib/i18n';
 import { useCart } from '../lib/cart';
@@ -115,7 +116,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-obsidian text-obsidian-ink">
         <motion.img
           style={{ y: heroBgY, scale: heroBgScale }}
-          src={IMG.hero}
+          src={assetUrl(IMG.hero)}
           alt={t('heroTitle')}
           className="absolute inset-0 size-full object-cover opacity-50"
         />

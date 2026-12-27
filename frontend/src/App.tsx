@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { IMG } from '@shared/assets';
+import { assetUrl } from './lib/assets';
 import { useI18n } from './lib/i18n';
 import { useCart } from './lib/cart';
 import CartDrawer from './components/CartDrawer';
@@ -130,7 +131,7 @@ export default function App() {
       {/* Warm Caramel Amber & Roasted Chestnut Patisserie Backdrop */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <img
-          src={IMG.atelierCaramel}
+          src={assetUrl(IMG.atelierCaramel)}
           alt=""
           className="size-full scale-105 object-cover"
         />

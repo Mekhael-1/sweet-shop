@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { Product } from '@shared/types';
 import { IMG } from '@shared/assets';
+import { assetUrl } from '../lib/assets';
 import { api } from '../lib/api';
 import { useCart } from '../lib/cart';
 import { useI18n } from '../lib/i18n';
@@ -71,7 +72,7 @@ export default function Bundles() {
       {/* Luxury Obsidian Editorial Hero */}
       <section className="relative mb-10 overflow-hidden rounded-[2.25rem] border border-saffron/40 bg-obsidian text-obsidian-ink shadow-2xl">
         <img
-          src={IMG.product('eid-box')}
+          src={assetUrl(IMG.product('eid-box'))}
           alt={t('bundles')}
           className="absolute inset-0 size-full object-cover opacity-30"
         />

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ImgHTMLAttributes } from 'react';
+import { assetUrl } from '../lib/assets';
 
 interface Props extends ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
@@ -60,7 +61,7 @@ export default function PatisserieImage({ src, alt = '', className = '', fallbac
   return (
     <div className={`relative overflow-hidden bg-parchment ${className}`}>
       <img
-        src={currentSrc}
+        src={assetUrl(currentSrc)}
         alt={alt}
         onError={handleError}
         className="size-full object-cover"

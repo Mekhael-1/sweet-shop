@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { CateringPackage, CateringRequest } from '@shared/types';
 import { IMG } from '@shared/assets';
+import { assetUrl } from '../lib/assets';
 import { api } from '../lib/api';
 import { useI18n } from '../lib/i18n';
 import PatisserieImage from '../components/PatisserieImage';
@@ -85,7 +86,7 @@ export default function Catering() {
       {/* Bespoke Hospitality Obsidian Hero Showcase */}
       <section className="relative mb-12 overflow-hidden rounded-[2.25rem] border border-saffron/40 bg-obsidian text-obsidian-ink shadow-2xl">
         <img
-          src={IMG.catering('royal')}
+          src={assetUrl(IMG.catering('royal'))}
           alt={t('catering')}
           className="absolute inset-0 size-full object-cover opacity-35"
         />

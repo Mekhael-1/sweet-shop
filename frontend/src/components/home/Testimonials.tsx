@@ -3,6 +3,7 @@ import { BadgeCheck, Quote, Star } from 'lucide-react';
 import type { Testimonial } from '@shared/types';
 import { api } from '../../lib/api';
 import { useI18n } from '../../lib/i18n';
+import { assetUrl } from '../../lib/assets';
 import Marquee from '../Marquee';
 
 export default function Testimonials() {
@@ -53,7 +54,7 @@ export default function Testimonials() {
             <figcaption className="flex items-center justify-between gap-3 border-t border-line/70 pt-4">
               <div className="flex items-center gap-3">
                 <img
-                  src={x.avatar}
+                  src={assetUrl(x.avatar)}
                   alt={x.name}
                   className="size-10 rounded-full border border-saffron/45 object-cover"
                 />
